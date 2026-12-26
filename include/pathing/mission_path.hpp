@@ -8,6 +8,7 @@
 
 #include "utilities/datatypes.hpp"
 #include "protos/obc.pb.h"
+#include "nlohmann/json.hpp"
 
 /**
  * Class which abstracts around a waypoint mission that we will upload via mavlink.
@@ -22,7 +23,7 @@
  * both hovering and forward flight, but at this time it makes more sense to keep it
  * simple with a binary choice on the entire path.
  */
-class MissionPath {
+class MissionPath : jsonable {
  public:
     enum class Type {
         FORWARD, HOVER, HOVER_AT_FINAL
@@ -33,6 +34,7 @@ class MissionPath {
 
     const std::vector<GPSCoord>& get() const;
     const std::vector<mavsdk::MissionRaw::MissionItem> getCommands() const;
+    nlohmann::json to_json();
 
  private:
     Type type;
@@ -44,5 +46,7 @@ class MissionPath {
     void generateForwardCommands();
     void generateHoverAtFinalCommands();
 };
+
+MissionPath from_json(nlohmann::json mission_path_json);
 
 #endif  // INCLUDE_PATHING_MISSION_PATH_HPP_

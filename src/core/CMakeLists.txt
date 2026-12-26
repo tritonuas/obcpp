@@ -4,6 +4,7 @@ set(FILES
     mission_parameters.cpp
     mission_state.cpp
     obc.cpp
+    mission_snapshot.cpp
 )
 
 set(LIB_DEPS

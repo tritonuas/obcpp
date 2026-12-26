@@ -5,6 +5,8 @@
 #include "protos/obc.pb.h"
 #include "utilities/logging.hpp"
 
+
+
 MissionPath::MissionPath(MissionPath::Type type, std::vector<GPSCoord> path, int hover_wait_s):
     type(type), path(path), hover_wait_s(hover_wait_s) {
     switch (type) {
@@ -165,4 +167,32 @@ void MissionPath::generateHoverAtFinalCommands() {
     item.z = coord.altitude();
     item.mission_type = MAV_MISSION_TYPE_MISSION;
     this->path_mav.push_back(item);
+}
+
+using json = nlohmann::json;
+nlohmann::json MissionPath::to_json() {
+    json points_array = nlohmann::json::array();
+    for (auto coord : path) {
+        auto lat = coord.latitude();
+        auto lng = coord.longitude();
+        auto alt = coord.altitude();
+        json point_json = {
+            {"lat", lat},
+            {"lng", lng},
+            {"alt", alt}
+        };
+        points_array.push_back(point_json);
+    }
+    json mission_path_json = {
+        {"type", type},
+        {"hover_wait_s", hover_wait_s},
+        {"points", points_array}
+    };
+
+
+    return mission_path_json;
+}
+
+MissionPath from_json(nlohmann::json mission_path_json) {
+    // TODO: implement
 }

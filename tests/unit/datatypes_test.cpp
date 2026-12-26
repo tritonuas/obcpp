@@ -1,6 +1,7 @@
 #include "utilities/datatypes.hpp"
 
 #include <gtest/gtest.h>
+#include "ticks/ids.hpp"
 
 #include <cmath>
 /*
@@ -215,4 +216,29 @@ TEST(XYZCoordOperations, normalized) {
         EXPECT_NEAR(normalized_vector.y, expected_normalized[i].y, 0.001);
         EXPECT_NEAR(normalized_vector.z, expected_normalized[i].z, 0.001);
     }
+}
+
+TEST(TickIDTest, ConvertToAndFromString) {
+    auto allTickIDs = {
+        TickID::MissionPrep,
+        TickID::PathGen,
+        TickID::PathValidate,
+        TickID::MavUpload,
+        TickID::Takeoff,
+        TickID::FlyWaypoints,
+        TickID::FlySearch,
+        TickID::CVLoiter,
+        TickID::AirdropPrep,
+        TickID::AirdropApproach,
+        TickID::ManualLanding,
+        TickID::AutoLanding,
+        TickID::MissionDone,
+        TickID::ActiveTakeoff,
+        TickID::WaitForTakeoff,
+        TickID::Refueling
+    };
+    for (auto id : allTickIDs) {
+        EXPECT_EQ(id, STR_TO_TICK_ID(TICK_ID_TO_STR(id)));
+    }
+    
 }
