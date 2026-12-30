@@ -45,6 +45,8 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,sharing=locked \
                            gnuplot \ 
                            # imagemagick with c++ dependency
                            libmagick++-dev \
+                           # needed for polygon operations
+                           libcgal-dev \
                            # needed for pytorch 
                            libopenblas-dev \
                            ninja-build \
