@@ -42,6 +42,8 @@ RUN --mount=target=/var/lib/apt/lists,type=cache,sharing=locked \
                            libxmlsec1-dev \
                            libffi-dev \
                            liblzma-dev \
+                           # needed for polygon operations
+                           libcgal-dev \
                            # needed for matplotplus
                            gnuplot \ 
                            # imagemagick with c++ dependency
